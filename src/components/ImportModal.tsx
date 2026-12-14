@@ -1,9 +1,8 @@
 "use client";
 import { useState } from "react";
-import * as THREE from "three";
 import { useViewer } from "@/store/viewer-store";
 import { parseFicheText, mapFicheRows, FICHE_TEMPLATE_CSV, type ImportResult } from "@/lib/fiche-importer";
-import { buildGlbMap, loadGlb } from "@/lib/glb-mapper";
+import { prepareModel } from "@/lib/model-prep";
 
 export default function ImportModal() {
   const open = useViewer((s) => s.importOpen);
@@ -33,14 +32,10 @@ export default function ImportModal() {
   const loadModel = async (url: string, name: string) => {
     setGlbMsg("Loading…");
     try {
-      const scene = await loadGlb(url);
-      const explicit = mapText.trim() ? (JSON.parse(mapText) as Record<string, string>) : {};
-      const r = buildGlbMap(scene, parts, explicit);
-      scene.traverse((o) => (o as THREE.Mesh).geometry?.dispose());
-      st().setGlb({ url, fileName: name, map: r.map, hideProcedural: hideProc, scale: r.scale });
-      setGlbMsg(
-        `Bound ${Object.keys(r.map).length} nodes to parts (scale ×${r.scale}). Unmatched meshes: ${r.unmatchedNodes.length}${r.unmatchedNodes.length ? ` (e.g. ${r.unmatchedNodes.slice(0, 5).join(", ")})` : ""}. Parts without a mesh: ${r.unmappedParts.length}.`,
-      );
+      const explicit = mapText.trim() ? (JSON.parse(mapText) as Record<string, string>) : undefined;
+      const r = await prepareModel(url, parts, explicit);
+      st().setGlb({ url, fileName: name, map: r.map, hideProcedural: hideProc, scale: r.scale, matrix: r.matrix, hideIds: r.hideIds, report: r.report });
+      setGlbMsg(r.report);
     } catch (e) {
       setGlbMsg(`Failed: ${(e as Error).message}`);
     }

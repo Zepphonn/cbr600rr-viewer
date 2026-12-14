@@ -40,3 +40,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .scratch/
+
+# Downloaded third-party models stay out of git (size and licence); see public/models/SOURCE.md
+public/models/*.glb
+public/models/*.gltf

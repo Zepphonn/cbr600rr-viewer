@@ -8,6 +8,7 @@ import PartsTray from "./PartsTray";
 import ImportModal from "./ImportModal";
 import { useViewer } from "@/store/viewer-store";
 import { partObjects } from "./scene-registry";
+import { prepareModel, readManifest } from "@/lib/model-prep";
 
 export default function Viewer() {
   useEffect(() => {
@@ -26,6 +27,24 @@ export default function Viewer() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
+    let alive = true;
+    // The model named in public/models/models.json loads at start-up (see public/models/README.md).
+    readManifest()
+      .then(async (m) => {
+        if (!m || !alive) return;
+        const s = useViewer.getState();
+        const b = await prepareModel(m.url, s.parts, m.mapping, m.fit);
+        if (!alive) return;
+        s.setGlb({ url: m.url, fileName: m.url.split("/").pop() ?? m.url, map: b.map, hideProcedural: true, scale: b.scale, matrix: b.matrix, hideIds: b.hideIds, report: b.report });
+        console.info("[model]", b.report);
+      })
+      .catch((e) => console.warn("[model] not loaded:", (e as Error).message));
+    return () => {
+      alive = false;
+    };
   }, []);
 
   return (

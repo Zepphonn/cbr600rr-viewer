@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import { useViewer } from "@/store/viewer-store";
 import { loadGlb, splitByPart } from "@/lib/glb-mapper";
+import { preparedModel } from "@/lib/model-prep";
 import { disposeObject } from "@/cad/util";
 
 /**
@@ -18,16 +19,20 @@ export default function GlbLayer() {
     if (!glb) return;
     let alive = true;
     let loaded: Record<string, THREE.Group> | null = null;
-    loadGlb(glb.url)
+    // A model prepared by model-prep (fitted + cut per part) is cached; it shares
+    // geometry with the cache, so it is cloned here and not disposed on unmount.
+    const cached = preparedModel(glb.url);
+    const source = cached ? Promise.resolve(cached.clone(true)) : loadGlb(glb.url);
+    source
       .then((scene) => {
         if (!alive) return;
-        loaded = splitByPart(scene, glb.map, glb.scale);
+        loaded = splitByPart(scene, glb.map, glb.scale, glb.matrix);
         setGroups(loaded);
       })
       .catch((e) => console.error("[glb] load failed", e));
     return () => {
       alive = false;
-      if (loaded) Object.values(loaded).forEach(disposeObject);
+      if (loaded && !cached) Object.values(loaded).forEach(disposeObject);
       setGroups(null);
     };
   }, [glb]);

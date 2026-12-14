@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "validate": "tsx scripts/validate-data.ts",
-    "sources": "tsx scripts/gen-sources-md.ts"
+    "sources": "tsx scripts/gen-sources-md.ts",
+    "sketchfab": "node scripts/sketchfab.mjs"
   },
   "dependencies": {
     "@react-three/drei": "10.7.9",

@@ -89,8 +89,13 @@ export async function loadGlb(url: string): Promise<THREE.Group> {
 }
 
 /** Split a loaded scene into one Object3D per part id (re-parented clones keep world transforms). */
-export function splitByPart(root: THREE.Object3D, map: Record<string, string>, scale: number) {
-  root.scale.setScalar(scale);
+export function splitByPart(root: THREE.Object3D, map: Record<string, string>, scale: number, matrix?: number[]) {
+  if (matrix) {
+    root.updateMatrix();
+    const own = root.matrix.clone();
+    root.matrixAutoUpdate = false;
+    root.matrix.fromArray(matrix).multiply(own);
+  } else root.scale.setScalar(scale);
   root.updateMatrixWorld(true);
   const byPart: Record<string, THREE.Group> = {};
   Object.entries(map).forEach(([nodeName, partId]) => {

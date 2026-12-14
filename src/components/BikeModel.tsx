@@ -61,7 +61,7 @@ function PartNode({ part }: { part: PartDef }) {
   const visible = useViewer((s) => {
     if (s.hidden[part.id] || s.removed.includes(part.id)) return false;
     if (s.isolated && !s.isolated.includes(part.id)) return false;
-    if (s.glb?.hideProcedural && Object.values(s.glb.map).includes(part.id)) return false;
+    if (s.glb?.hideProcedural && (s.glb.hideIds ?? Object.values(s.glb.map)).includes(part.id)) return false;
     return true;
   });
 

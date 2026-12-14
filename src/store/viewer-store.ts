@@ -25,6 +25,12 @@ export interface GlbBinding {
   hideProcedural: boolean;
   /** mm per model unit (1000 for metre exports). */
   scale: number;
+  /** Full model → bike-space transform (column-major), from glb-fit. Overrides `scale`. */
+  matrix?: number[];
+  /** CAD parts the model replaces (hidden). When absent, every mapped part is hidden. */
+  hideIds?: string[];
+  /** How the binding was made, shown in the import panel. */
+  report?: string;
 }
 
 interface ViewerState {
