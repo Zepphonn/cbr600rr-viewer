@@ -100,6 +100,13 @@ export const SOURCES: Record<string, SourceRef> = {
     retrieved: "2026-12-14",
     covers: "Full list of 2012 CBR600RR fiche group names (codes not shown in the menu)",
   },
+  "cmsnl-2010-aus-engine": {
+    id: "cmsnl-2010-aus-engine",
+    title: "CMSNL — Honda CBR600RR 2010 (A) Australia type 2, engine parts lists E-01 … E-19 (2010, same PC40 generation)",
+    url: "https://www.cmsnl.com/honda-cbr600rr-2010-a-australiatype-2_model32501/partslist/",
+    retrieved: "2026-12-14",
+    covers: "All 19 engine groups: callout refs, part numbers and diagrams (head cover to upper injectors). Sibling year and market, so none is verified for 2012",
+  },
   "msp-2011-e14": {
     id: "msp-2011-e14",
     title: "MotorcycleSpareParts.eu — Honda CBR600RR 2011, E-14 CRANKSHAFT & PISTON (2011, same PC40 generation)",

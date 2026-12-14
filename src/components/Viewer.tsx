@@ -6,6 +6,7 @@ import Inspector from "./Inspector";
 import Toolbar from "./Toolbar";
 import PartsTray from "./PartsTray";
 import ImportModal from "./ImportModal";
+import EngineDiagram from "./EngineDiagram";
 import { useViewer } from "@/store/viewer-store";
 import { partObjects } from "./scene-registry";
 import { prepareModel, readManifest } from "@/lib/model-prep";
@@ -54,6 +55,7 @@ export default function Viewer() {
         <AssemblyTree />
         <main className="relative min-w-0 flex-1" data-testid="viewport">
           <Scene />
+          <EngineDiagram />
           <div className="pointer-events-none absolute bottom-2 left-2 text-[10px] text-slate-500">
             Click select · Double-click / F focus · Del remove · X x-ray · Esc clear
           </div>

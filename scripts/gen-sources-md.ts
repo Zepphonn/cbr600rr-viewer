@@ -2,6 +2,7 @@ import { SOURCES } from "../src/data/cbr600rr/sources";
 import { PARTS } from "../src/data/cbr600rr/parts";
 import { FICHE_GROUPS } from "../src/data/cbr600rr/fiche-groups";
 import { writeFileSync } from "node:fs";
+import { ENGINE_GROUPS, groupUrl } from "../src/data/cbr600rr/fiche/engine-2010-aus";
 
 const lines: string[] = [];
 lines.push("# Data sources: 2012 Honda CBR600RR (PC40)", "");
@@ -14,6 +15,8 @@ PARTS.filter((p) => p.partNumber).forEach((p) => lines.push(`| \`${p.id}\` | ${p
 lines.push("", `Parts still without an OEM number (${PARTS.filter((p) => !p.partNumber).length}): ` + PARTS.filter((p) => !p.partNumber).map((p) => `\`${p.id}\``).join(", "), "");
 lines.push("## Fiche groups", "", "All 60 group names come from the 2012 CBR600RR group menu (`msp-2012-f15-menu`). Codes are filled in only where a retrieved URL showed them.", "", "| kind | code | name | code verified |", "|---|---|---|---|");
 FICHE_GROUPS.forEach((g) => lines.push(`| ${g.kind} | ${g.code ?? "—"} | ${g.name} | ${g.codeVerified ? "yes" : "no"} |`));
+lines.push("", "## Engine fiche (2010 Australian type, unverified for 2012)", "", "Source `cmsnl-2010-aus-engine`. Shown in the app's Engine diagram panel. Descriptions are paraphrased; quantities are not listed on the source pages.", "", "| group | name | rows | 3D parts |", "|---|---|---|---|");
+ENGINE_GROUPS.forEach((g) => lines.push(`| [${g.label}](${groupUrl(g)}) | ${g.name} | ${g.rows.length} | ${g.partIds.map((i) => `\`${i}\``).join(", ")} |`));
 lines.push("", "## Torque", "", "Verified (owner's manual, PC40): oil drain bolt 30 N·m, oil filter 26 N·m, front axle bolt 59 N·m, front caliper mounting bolts 45 N·m, front axle pinch bolts 22 N·m, rear axle nut 113 N·m. Every other torque in the app is the Honda **standard value for the thread size**, flagged `std`/unverified until it is imported from the PC40 service manual.", "");
 writeFileSync("reference/data-sources.md", lines.join("\n"));
 console.log("wrote reference/data-sources.md");

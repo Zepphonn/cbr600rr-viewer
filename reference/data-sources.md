@@ -22,6 +22,7 @@ Access date for all entries: 2026-12-14. Pages were read with a web-fetch tool. 
 | `msp-2012-f33` | [MotorcycleSpareParts.eu — Honda CBR600RR 2012, F-33 LOWER COWL (R.)](https://motorcyclespareparts.eu/en/honda-parts/2012-cbr600rr-motorcycles/f-33-lower-cowling-r) | Right middle cowl set, right under cowl, headlight cover |
 | `msp-2012-f28` | [MotorcycleSpareParts.eu — Honda CBR600RR 2012, F-28 WIRE HARNESS](https://motorcyclespareparts.eu/en/honda-parts/2012-cbr600rr-motorcycles/f-28-wire-harness) | Wire harness, PGM-FI unit, horn, relays, fuses |
 | `msp-2012-f15-menu` | [MotorcycleSpareParts.eu — Honda CBR600RR 2012, F-15 SEAT (group menu)](https://motorcyclespareparts.eu/en/honda-parts/2012-cbr600rr-motorcycles/f-15-seat) | Full list of 2012 CBR600RR fiche group names (codes not shown in the menu) |
+| `cmsnl-2010-aus-engine` | [CMSNL — Honda CBR600RR 2010 (A) Australia type 2, engine parts lists E-01 … E-19 (2010, same PC40 generation)](https://www.cmsnl.com/honda-cbr600rr-2010-a-australiatype-2_model32501/partslist/) | All 19 engine groups: callout refs, part numbers and diagrams (head cover to upper injectors). Sibling year and market, so none is verified for 2012 |
 | `msp-2011-e14` | [MotorcycleSpareParts.eu — Honda CBR600RR 2011, E-14 CRANKSHAFT & PISTON (2011, same PC40 generation)](https://motorcyclespareparts.eu/en/honda-parts/2011-cbr600rr-motorcycles/e-14-crankshaft-piston) | Piston, rings, pin, conrod, crankshaft numbers — confirmed for 2011 only |
 | `msp-2012ra-f29` | [MotorcycleSpareParts.eu — Honda CBR600RA (C-ABS) 2012, F-29 FRAME BODY](https://motorcyclespareparts.eu/en/honda-parts/2012-cbr600ra-motorcycles/f-29-frame-body) | Frame body set, seat rail, engine hanger bolts — confirmed for the 2012 ABS variant only |
 | `honda-std-torque` | Honda standard torque values by thread size (general shop-manual table) — NOT part-specific | Fallback values: 5 mm 5 N·m, 6 mm flange 12 N·m, 8 mm flange 26 N·m, 10 mm flange 39 N·m. Always verify in the PC40 service manual. |
@@ -41,12 +42,26 @@ Access date for all entries: 2026-12-14. Pages were read with a web-fetch tool. 
 | part id | name | Honda PN | verified | source | note |
 |---|---|---|---|---|---|
 | `valve_cover` | Cylinder head cover | `12310MFJD02` | ✅ | `rz-2012-head-cover` |  |
+| `spark_plugs` | Spark plugs ×4 | `31912MFL003` | ⚠️ no | `cmsnl-2010-aus-engine` | Number from CMSNL 2010 Australian-type fiche (sibling year); 2012 not confirmed. Also listed: IMR9C 31912MEL003 and VUH27D 31922MBWE12. Torque listed is the M10 standard bolt value — plugs have a dedicated spec in the service manual. |
+| `camshafts` | Camshafts (IN / EX) + cam chain | `14110MFJD00` | ⚠️ no | `cmsnl-2010-aus-engine` | Number from CMSNL 2010 Australian-type fiche (sibling year); 2012 not confirmed. Exhaust cam 14210MFJD00, cam chain 14401MEE003, tensioner lifter 14520MEE013. |
+| `valve_train` | Valves, springs, buckets ×16 | `14711MFJD00` | ⚠️ no | `cmsnl-2010-aus-engine` | Number from CMSNL 2010 Australian-type fiche (sibling year); 2012 not confirmed. Exhaust valve 14721MFJD00, shims 14901–14969KT7013 (1.200–2.900 mm). |
+| `cylinder_head` | Cylinder head | `12010MFJA40` | ⚠️ no | `cmsnl-2010-aus-engine` | Number from CMSNL 2010 Australian-type fiche (sibling year); 2012 not confirmed. Alternative 12010MFJD01. Head gasket 12251MFJD01. |
+| `upper_crankcase` | Upper crankcase / cylinder block | `11000MFJD00` | ⚠️ no | `cmsnl-2010-aus-engine` | Number from CMSNL 2010 Australian-type fiche (sibling year); 2012 not confirmed. Upper and lower halves are one set. Engine stays in the frame in this teardown; the upper case is last out. |
 | `pistons` | Pistons, rings & pins ×4 | `13101MFJA40` | ⚠️ no | `msp-2011-e14` | 13101MFJA40 confirmed on the 2011 (PC40) fiche; 2012 applicability not yet confirmed. Rings 13011MFJD00, pin 13111MFJA40, clip 13112MFJD00 (same source). |
 | `conrods` | Connecting rods ×4 | `13210MFJD00` | ⚠️ no | `msp-2011-e14` | From 2011 PC40 fiche. Conrod bolt 13213MEE300. Big-end shells colour-coded A–C. |
 | `crankshaft` | Crankshaft | `13310MFJD01` | ⚠️ no | `msp-2011-e14` | 13310MFJD00 / 13310MFJD01 listed on the 2011 page. Timing sprocket 17T (14312MEL000). |
+| `lower_crankcase` | Lower crankcase half | `11000MFJD00` | ⚠️ no | `cmsnl-2010-aus-engine` | Number from CMSNL 2010 Australian-type fiche (sibling year); 2012 not confirmed. Upper and lower halves are one set. |
+| `oil_pan` | Oil pan + filter | `11210MFJD00` | ⚠️ no | `cmsnl-2010-aus-engine` | Number from CMSNL 2010 Australian-type fiche (sibling year); 2012 not confirmed. Oil filter cartridge 15410MFJD01, drain bolt 90131883000. |
+| `oil_pump` | Oil pump & strainer | `15100MFJD00` | ⚠️ no | `cmsnl-2010-aus-engine` | Number from CMSNL 2010 Australian-type fiche (sibling year); 2012 not confirmed. Strainer 15150MFJD01, drive chain 15141MFJD01. |
+| `water_pump` | Water pump | `19200MFJ305` | ⚠️ no | `cmsnl-2010-aus-engine` | Number from CMSNL 2010 Australian-type fiche (sibling year); 2012 not confirmed. Cover 19220MFJD00, cover gasket 19226MFJD00. |
+| `right_crankcase_cover` | Right crankcase (clutch) cover | `11330MFJA40` | ⚠️ no | `cmsnl-2010-aus-engine` | Number from CMSNL 2010 Australian-type fiche (sibling year); 2012 not confirmed. Later number 11330MFJA41. |
 | `clutch_pack` | Clutch pack (wet, 5 coil springs) | `22100MFJD00` | ✅ | `rz-2012-clutch` |  |
+| `generator_cover` | Left crankcase (ACG) cover | `11321MFJ305` | ⚠️ no | `cmsnl-2010-aus-engine` | Number from CMSNL 2010 Australian-type fiche (sibling year); 2012 not confirmed. |
+| `generator` | Generator (ACG rotor & stator) | `31120MFJD01` | ⚠️ no | `cmsnl-2010-aus-engine` | Number from CMSNL 2010 Australian-type fiche (sibling year); 2012 not confirmed. Rotor (flywheel) 31110MFJD01; starting clutch group E-07. |
+| `starter_motor` | Starter motor | `31200MFJD01` | ⚠️ no | `cmsnl-2010-aus-engine` | Number from CMSNL 2010 Australian-type fiche (sibling year); 2012 not confirmed. |
 | `mainshaft` | Mainshaft & gears | `23211MFJD00` | ✅ | `msp-2012-e15` | Gear radii derived from the verified ratios (2.750 … 1.208); shaft centres are estimated. |
 | `countershaft` | Countershaft & gears | `23220MFJA40` | ✅ | `msp-2012-e15` |  |
+| `shift_drum` | Gearshift drum & forks | `24310MFJD00` | ⚠️ no | `cmsnl-2010-aus-engine` | Number from CMSNL 2010 Australian-type fiche (sibling year); 2012 not confirmed. Forks 24211/24212/24213MFJD00. |
 | `throttle_bodies` | Throttle bodies Ø40 ×4 + injectors | `16400MFJD02` | ✅ | `msp-2012-e18` | Fuel injector assy. 16450MFJD01, idle air control motor 16430MFJD01 (same E-18 page). Ref # = listing order on source page. |
 | `radiator` | Radiator | `19010MFJD01` | ✅ | `msp-2012-f31` | Radiator cap 19037MCAG61; shroud 19015MFJD01. |
 | `cooling_fan` | Cooling fan & motor | `19020MFJD01` | ✅ | `msp-2012-f31` | Fan motor assy. 19030MFJD01. |
@@ -87,7 +102,7 @@ Access date for all entries: 2026-12-14. Pages were read with a web-fetch tool. 
 | `under_seat_muffler` | Under-seat muffler | `18305MFJ305` | ✅ | `rz-2012-muffler` |  |
 | `heat_shield` | Muffler heat guard | `18350MFJ305` | ✅ | `rz-2012-muffler` |  |
 
-Parts still without an OEM number (40): `ignition_coils`, `spark_plugs`, `camshafts`, `valve_train`, `cylinder_head`, `upper_crankcase`, `lower_crankcase`, `oil_pan`, `oil_pump`, `water_pump`, `right_crankcase_cover`, `generator_cover`, `generator`, `starter_motor`, `shift_drum`, `fuel_tank`, `airbox`, `top_bridge`, `bottom_bridge`, `clip_ons`, `steering_damper`, `footpegs`, `headlight`, `middle_cowl_l`, `lower_cowl_l`, `front_fender`, `tank_cover`, `seat`, `tail_cowl`, `front_disc_l`, `front_disc_r`, `front_master`, `rear_caliper`, `rear_master`, `front_wheel`, `chain_guard`, `battery`, `taillight`, `exhaust_headers`, `exhaust_servo`
+Parts still without an OEM number (26): `ignition_coils`, `fuel_tank`, `airbox`, `top_bridge`, `bottom_bridge`, `clip_ons`, `steering_damper`, `footpegs`, `headlight`, `middle_cowl_l`, `lower_cowl_l`, `front_fender`, `tank_cover`, `seat`, `tail_cowl`, `front_disc_l`, `front_disc_r`, `front_master`, `rear_caliper`, `rear_master`, `front_wheel`, `chain_guard`, `battery`, `taillight`, `exhaust_headers`, `exhaust_servo`
 
 ## Fiche groups
 
@@ -155,6 +170,32 @@ All 60 group names come from the 2012 CBR600RR group menu (`msp-2012-f15-menu`).
 | F | F-35-1 | MARK & STRIPE | yes |
 | F | — | CAUTION LABEL | no |
 | F | — | FRAME BODY | no |
+
+## Engine fiche (2010 Australian type, unverified for 2012)
+
+Source `cmsnl-2010-aus-engine`. Shown in the app's Engine diagram panel. Descriptions are paraphrased; quantities are not listed on the source pages.
+
+| group | name | rows | 3D parts |
+|---|---|---|---|
+| [E-01](https://www.cmsnl.com/honda-cbr600rr-2010-a-australiatype-2_model32501/partslist/E__0100.html) | Cylinder head cover | 10 | `valve_cover` |
+| [E-02](https://www.cmsnl.com/honda-cbr600rr-2010-a-australiatype-2_model32501/partslist/E__0200.html) | Cylinder head | 29 | `cylinder_head`, `spark_plugs` |
+| [E-03](https://www.cmsnl.com/honda-cbr600rr-2010-a-australiatype-2_model32501/partslist/E__0300.html) | Camshafts & valves | 89 | `camshafts`, `valve_train` |
+| [E-04](https://www.cmsnl.com/honda-cbr600rr-2010-a-australiatype-2_model32501/partslist/E__0400.html) | Cam chain & tensioner | 19 | `camshafts` |
+| [E-05](https://www.cmsnl.com/honda-cbr600rr-2010-a-australiatype-2_model32501/partslist/E__0501.html) | Right crankcase cover | 17 | `right_crankcase_cover` |
+| [E-06](https://www.cmsnl.com/honda-cbr600rr-2010-a-australiatype-2_model32501/partslist/E__0600.html) | Clutch | 21 | `clutch_pack` |
+| [E-07](https://www.cmsnl.com/honda-cbr600rr-2010-a-australiatype-2_model32501/partslist/E__0700.html) | Starting clutch | 13 | `generator` |
+| [E-08](https://www.cmsnl.com/honda-cbr600rr-2010-a-australiatype-2_model32501/partslist/E__0800.html) | Generator (ACG) cover | 4 | `generator_cover` |
+| [E-09](https://www.cmsnl.com/honda-cbr600rr-2010-a-australiatype-2_model32501/partslist/E__0900.html) | Generator | 7 | `generator` |
+| [E-10](https://www.cmsnl.com/honda-cbr600rr-2010-a-australiatype-2_model32501/partslist/E__1000.html) | Water pump | 20 | `water_pump` |
+| [E-11](https://www.cmsnl.com/honda-cbr600rr-2010-a-australiatype-2_model32501/partslist/E__1100.html) | Starter motor | 16 | `starter_motor` |
+| [E-12](https://www.cmsnl.com/honda-cbr600rr-2010-a-australiatype-2_model32501/partslist/E__1200.html) | Oil pan & oil pump | 32 | `oil_pan`, `oil_pump` |
+| [E-13](https://www.cmsnl.com/honda-cbr600rr-2010-a-australiatype-2_model32501/partslist/E__1300.html) | Crankcase | 34 | `upper_crankcase`, `lower_crankcase` |
+| [E-14](https://www.cmsnl.com/honda-cbr600rr-2010-a-australiatype-2_model32501/partslist/E__1400.html) | Crankshaft & pistons | 22 | `pistons`, `conrods`, `crankshaft` |
+| [E-15](https://www.cmsnl.com/honda-cbr600rr-2010-a-australiatype-2_model32501/partslist/E__1500.html) | Transmission | 39 | `mainshaft`, `countershaft`, `front_sprocket` |
+| [E-16](https://www.cmsnl.com/honda-cbr600rr-2010-a-australiatype-2_model32501/partslist/E__1600.html) | Gearshift drum | 24 | `shift_drum` |
+| [E-17](https://www.cmsnl.com/honda-cbr600rr-2010-a-australiatype-2_model32501/partslist/E__1700.html) | Thermostat | 12 | `radiator_hoses` |
+| [E-18](https://www.cmsnl.com/honda-cbr600rr-2010-a-australiatype-2_model32501/partslist/E__1800.html) | Throttle body | 30 | `throttle_bodies` |
+| [E-19](https://www.cmsnl.com/honda-cbr600rr-2010-a-australiatype-2_model32501/partslist/E__1900.html) | Fuel injector (upper) | 11 | `airbox` |
 
 ## Torque
 
