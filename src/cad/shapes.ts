@@ -269,3 +269,98 @@ export function plate(shape: THREE.Shape, thickness: number, normal: V3, pos: V3
 }
 
 export { mergeSimple };
+
+// ---- Creased panel lofts (bodywork) -------------------------------------------
+
+/** A profile point: [y, z] or [y, z, dx] where dx shifts that point along X. */
+export type ProfilePt = [number, number] | [number, number, number];
+/** A cross-section of a panel at station x. Every profile of a panel has the same point count. */
+export interface Profile {
+  x: number;
+  pts: ProfilePt[];
+}
+
+function cr(a: number, b: number, c: number, d: number, t: number) {
+  const t2 = t * t;
+  const t3 = t2 * t;
+  return 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (3 * b - a - 3 * c + d) * t3);
+}
+
+/** Uniform Catmull-Rom through `pts` (ends clamped), `per` samples per span. */
+export function catmullPolyline(pts: V3[], per: number): V3[] {
+  if (pts.length < 2) return pts.slice();
+  const out: V3[] = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(i - 1, 0)];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[Math.min(i + 2, pts.length - 1)];
+    for (let k = 0; k < per; k++) {
+      const t = k / per;
+      out.push([cr(p0[0], p1[0], p2[0], p3[0], t), cr(p0[1], p1[1], p2[1], p3[1], t), cr(p0[2], p1[2], p2[2], p3[2], t)]);
+    }
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+
+function mirrorGeometryZ(g: THREE.BufferGeometry) {
+  const m = g.clone();
+  m.scale(1, 1, -1);
+  const idx = m.index!;
+  for (let i = 0; i < idx.count; i += 3) {
+    const a = idx.getX(i + 1);
+    idx.setX(i + 1, idx.getX(i + 2));
+    idx.setX(i + 2, a);
+  }
+  m.computeVertexNormals();
+  return m;
+}
+
+/**
+ * Loft a body panel through cross-section profiles, keeping sharp feature lines.
+ * Points listed in `creases` split the panel into strips: each strip is smooth
+ * (Catmull-Rom across and along) but strips do not share vertices, so the
+ * shading breaks at a crease the way a pressed or moulded edge does.
+ * With `mirror`, each strip also gets its z-mirrored twin (for symmetric parts
+ * modelled as the right half). Returns one geometry per strip.
+ */
+export function creasedLoft(
+  profiles: Profile[],
+  creases: number[] = [],
+  opts: { along?: number; across?: number; mirror?: boolean } = {},
+): THREE.BufferGeometry[] {
+  const along = opts.along ?? 6;
+  const across = opts.across ?? 6;
+  const n = profiles[0].pts.length;
+  const cols: V3[][] = [];
+  for (let j = 0; j < n; j++) {
+    const line: V3[] = profiles.map((p) => {
+      const q = p.pts[j];
+      return [p.x + (q[2] ?? 0), q[0], q[1]];
+    });
+    cols.push(catmullPolyline(line, along));
+  }
+  const rows = cols[0].length;
+  const breaks = [0, ...creases.filter((c) => c > 0 && c < n - 1).sort((a, b) => a - b), n - 1];
+  const strips: THREE.BufferGeometry[] = [];
+  for (let s = 0; s < breaks.length - 1; s++) {
+    const rings: V3[][] = [];
+    for (let r = 0; r < rows; r++) {
+      const seg: V3[] = [];
+      for (let j = breaks[s]; j <= breaks[s + 1]; j++) seg.push(cols[j][r]);
+      rings.push(catmullPolyline(seg, across));
+    }
+    const g = loftRings(rings, false);
+    strips.push(opts.mirror ? mergeSimple([g, mirrorGeometryZ(g)]) : g);
+  }
+  return strips;
+}
+
+/** Slice a panel's profiles to the points first..last (inclusive), optionally pushed outward. */
+export function sliceProfiles(profiles: Profile[], first: number, last: number, offset = 0): Profile[] {
+  return profiles.map((p) => ({
+    x: p.x,
+    pts: p.pts.slice(first, last + 1).map((q) => [q[0] + offset * 0.3, q[1] + offset, (q[2] ?? 0) + offset] as ProfilePt),
+  }));
+}

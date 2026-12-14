@@ -42,8 +42,8 @@ export function buildWireHarness() {
   const branches: V3[][] = [
     [[60, 780, 130], [140, 660, 130], [220, 600, 60]], // to coils / TB sensors
     [[-140, 770, 90], [-150, 600, 120], [-90, 450, -40]], // to engine sensors
-    [[380, 800, 60], [560, 830, 60], [640, 910, 40]], // to meter
-    [[470, 780, 0], [700, 720, 50], [930, 704, 70]], // headlight
+    [[380, 800, 60], [520, 840, 60], [570, 900, 40]], // to meter
+    [[470, 780, 0], [600, 700, 60], [700, 672, 110]], // headlight
     [[-300, 760, 40], [-372, 772, 40]], // ECU
   ];
   branches.forEach((b, i) => g.add(mesh(tube(b, 4, 40, 8), mat("wire"), `branch ${i + 1}`)));
@@ -58,15 +58,15 @@ export function buildInstrumentCluster() {
   const housing = extrude(smoothShape([[-70, -45], [70, -45], [90, 10], [60, 55], [-60, 55], [-90, 10]]), 34, 4);
   housing.rotateY(Math.PI / 2);
   housing.rotateZ(0.55);
-  housing.translate(640, 940, 0);
+  housing.translate(588, 936, 0);
   g.add(mesh(housing, mat("plasticBlack"), "meter housing"));
   const lcd = extrude(roundedRectShape(80, 40, 4), 2, 0);
   lcd.rotateY(Math.PI / 2);
   lcd.rotateZ(0.55);
-  lcd.translate(626, 932, 22);
+  lcd.translate(574, 928, 22);
   g.add(mesh(lcd, mat("lens"), "LCD"));
   const tach = lathe([[0, 0], [34, 0], [36, 2], [36, 6], [30, 6], [0, 2]], 48);
-  tach.applyMatrix4(alignY([624, 944, -34], [-Math.sin(0.55 + Math.PI / 2) * -1, Math.cos(0.55), 0]));
+  tach.applyMatrix4(alignY([572, 940, -34], [-Math.sin(0.55 + Math.PI / 2) * -1, Math.cos(0.55), 0]));
   g.add(mesh(tach, mat("chrome"), "tachometer bezel"));
   return g;
 }
@@ -82,19 +82,19 @@ export function buildHorn() {
 export function buildTaillight() {
   const g = group("taillight");
   const secs: Section[] = [
-    { x: -940, cy: 906, hy: 30, hz: 62, n: 2.4 },
-    { x: -985, cy: 916, hy: 22, hz: 34, n: 2.2 },
-    { x: -995, cy: 918, hy: 12, hz: 16, n: 2 },
+    { x: -905, cy: 858, hy: 20, hz: 70, n: 2.4 },
+    { x: -962, cy: 886, hy: 17, hz: 44, n: 2.2 },
+    { x: -1000, cy: 908, hy: 8, hz: 14, n: 2 },
   ];
   g.add(mesh(loftSections(refineSections(secs, 3), 0, 360, 32, true), mat("ledRed"), "LED taillight"));
   [-1, 1].forEach((s) => {
     const stalk = latheX([[0, 0], [6, 0], [6, 50], [0, 50]], 12);
     stalk.rotateY(s * 1.2);
-    stalk.translate(-900, 870, s * 70);
+    stalk.translate(-900, 858, s * 70);
     g.add(mesh(stalk, mat("plasticBlack"), "winker stalk"));
     const lens = lathe([[0, 0], [12, 0], [14, 10], [12, 22], [0, 24]], 20);
     lens.rotateZ(Math.PI / 2);
-    lens.translate(-930, 870, s * 112);
+    lens.translate(-930, 858, s * 112);
     g.add(mesh(lens, mat("lens"), "rear winker"));
   });
   return g;
