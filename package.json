@@ -11,28 +11,28 @@
     "sources": "tsx scripts/gen-sources-md.ts"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.9",
-    "@react-three/fiber": "^9.8.2",
-    "@react-three/postprocessing": "^3.2.2",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.2",
     "next": "16.5.1",
-    "papaparse": "^5.7.1",
+    "papaparse": "5.7.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "three": "^0.187.0",
-    "zustand": "^5.1.0"
+    "three": "0.187.0",
+    "zustand": "5.1.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/papaparse": "^5.5.3",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "@types/three": "^0.187.0",
-    "eslint": "^10",
+    "@types/node": "20.19.43",
+    "@types/papaparse": "5.5.3",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "eslint": "10.17.0",
     "eslint-config-next": "16.5.1",
-    "puppeteer-core": "^26.1.0",
+    "puppeteer-core": "26.1.0",
     "tailwindcss": "4.3.3",
-    "tsx": "^4.23.16",
-    "typescript": "^5"
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
   }
 }
